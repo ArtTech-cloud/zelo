@@ -244,7 +244,7 @@ footer{padding:0 0 3rem}
   <a class="mark" href="#inicio" aria-label="Zelo, início">zelo</a>
   <a class="side" href="#prevencao">Prevenção</a>
   <a class="side" href="#planos">Planos</a>
-  <a class="cta" href="#vaga">Pedir uma vaga</a>
+  <a class="cta" href="#vaga">Entrar na fila</a>
 </nav>
 
 <header class="hero" id="inicio">
@@ -258,7 +258,7 @@ footer{padding:0 0 3rem}
       <h1>Ninguém caído sem ninguém saber.</h1>
       <p class="sub">O Zelo avisa o plantonista quando um residente de risco sai da cama de madrugada e quando alguém cai, no quarto, no banheiro ou no corredor. Em segundos, com o número do quarto, e sem câmera onde a lei não permite.</p>
       <div class="ctas">
-        <a class="btn btn-white" href="#vaga">Pedir uma vaga no piloto</a>
+        <a class="btn btn-white" href="#vaga">Entrar na fila das fundadoras</a>
         <a class="btn btn-glass" href="#como-funciona">Ver como funciona</a>
       </div>
     </div>
@@ -480,7 +480,7 @@ footer{padding:0 0 3rem}
     </div>
     <div class="pilot-line">
       <p><strong style="color:var(--ink)">Piloto Fundador: 60 noites, até 5 quartos com banheiro, R$ 290.</strong> O valor é simbólico e volta para você se a meta de alarme falso, escrita com seus plantonistas antes de ligar, não for cumprida.</p>
-      <a class="btn btn-dark" href="#vaga">Pedir uma vaga</a>
+      <a class="btn btn-dark" href="#vaga">Entrar na fila</a>
     </div>
   </section>
 
@@ -582,8 +582,8 @@ footer{padding:0 0 3rem}
     <div class="card">
       <img src="media/noite_chao.jpg" alt="" aria-hidden="true">
       <div>
-        <h2>Cinco ILPIs. Até 15 de dezembro.</h2>
-        <p class="lead">Deixe seus dados e marcamos uma demonstração de 20 minutos na sua casa, com o kit e o celular do plantão.</p>
+        <h2>Fila das ILPIs fundadoras.</h2>
+        <p class="lead">São cinco vagas de fundadora, preenchidas por ordem de chegada. Redes com várias unidades entram juntas, e uma rede pode fechar as cinco vagas sozinha. Deixe seus dados e marcamos uma demonstração de 20 minutos na sua casa, com o kit e o celular do plantão.</p>
       </div>
       <div>
         <form id="vaga-form" novalidate>
@@ -591,10 +591,13 @@ footer{padding:0 0 3rem}
           <label for="ilpi">Nome da ILPI<input id="ilpi" name="ilpi" type="text" autocomplete="organization" required></label>
           <div class="two">
             <label for="cidade">Cidade<input id="cidade" name="cidade" type="text" autocomplete="address-level2" required></label>
-            <label for="leitos">Leitos<input id="leitos" name="leitos" type="number" min="1" inputmode="numeric" required></label>
+            <label for="leitos">Leitos no total<input id="leitos" name="leitos" type="number" min="1" inputmode="numeric" required></label>
           </div>
-          <label for="contato">WhatsApp ou e-mail<input id="contato" name="contato" type="text" required></label>
-          <button class="btn btn-dark" type="submit">Pedir uma vaga no Piloto Fundador</button>
+          <div class="two">
+            <label for="unidades">Unidades da rede<input id="unidades" name="unidades" type="number" min="1" value="1" inputmode="numeric" required></label>
+            <label for="contato">WhatsApp ou e-mail<input id="contato" name="contato" type="text" required></label>
+          </div>
+          <button class="btn btn-dark" type="submit">Entrar na fila das fundadoras</button>
           <p class="form-note">O botão abre o WhatsApp com seus dados já escritos. Usamos seus dados só para falar sobre o piloto.</p>
         </form>
         <div class="thanks" id="thanks" hidden tabindex="-1">
@@ -657,17 +660,18 @@ footer{padding:0 0 3rem}
   var form=document.getElementById('vaga-form'), thanks=document.getElementById('thanks'), msg=document.getElementById('thanks-msg');
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var campos=['nome','ilpi','cidade','leitos','contato'];
+    var campos=['nome','ilpi','cidade','leitos','unidades','contato'];
     for(var i=0;i<campos.length;i++){
       var el=form[campos[i]];
       if(!el.value.trim()){el.setAttribute('aria-invalid','true');el.focus();return;}
       el.removeAttribute('aria-invalid');
     }
-    var texto='Olá, Zelo! Quero uma vaga no Piloto Fundador.\n'+
+    var texto='Olá, Zelo! Quero entrar na fila das ILPIs fundadoras.\n'+
       'Nome: '+form.nome.value.trim()+'\n'+
       'ILPI: '+form.ilpi.value.trim()+'\n'+
       'Cidade: '+form.cidade.value.trim()+'\n'+
-      'Leitos: '+form.leitos.value.trim()+'\n'+
+      'Leitos no total: '+form.leitos.value.trim()+'\n'+
+      'Unidades da rede: '+form.unidades.value.trim()+'\n'+
       'Contato: '+form.contato.value.trim();
     var url='https://wa.me/5562984225298?text='+encodeURIComponent(texto);
     document.getElementById('thanks-wa').href=url;
