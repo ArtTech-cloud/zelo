@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zelo · Plantão Seguro</title>
-<meta name="description" content="O Zelo avisa o plantão quando um residente de risco sai da cama e quando alguém cai no quarto ou no banheiro, com sensores sem câmera. Pronto para a Lei 11.652/2026 de Goiânia.">
+<meta name="description" content="O Zelo avisa o plantão quando um residente de risco sai da cama e quando alguém cai nas áreas comuns, sem câmera no quarto e no banheiro. Pronto para a Lei 11.652/2026 de Goiânia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Inter:wght@400;500;600&display=swap">
@@ -173,8 +173,6 @@ img,video{display:block;max-width:100%}
 /* Kit e planos */
 .kit{padding-block:0 3rem}
 .devices,.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.devices{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1100px){.devices{grid-template-columns:repeat(2,1fr)}}
 .device,.tier{background:var(--sand);border-radius:22px;padding:1.6rem;display:grid;gap:1rem;align-content:start;min-width:0}
 .device h3{font-family:var(--body);font-size:1.05rem;font-weight:600;letter-spacing:0;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
 .pill{font-size:.72rem;font-weight:600;padding:.18rem .55rem;border-radius:999px;background:var(--sand-2);color:var(--muted)}
@@ -257,16 +255,16 @@ footer{padding:0 0 3rem}
   <div class="wrap">
     <div>
       <h1>Ninguém caído sem ninguém saber.</h1>
-      <p class="sub">O Zelo avisa o plantonista quando um residente de risco sai da cama de madrugada e quando alguém cai, no quarto, no banheiro ou no corredor. Em segundos, com o número do quarto, e sem câmera onde a lei não permite.</p>
+      <p class="sub">O Zelo avisa o plantonista quando um residente de risco sai da cama de madrugada e quando alguém cai no corredor, na sala ou no refeitório. Em segundos, com o quarto ou o local, e sem câmera onde a lei não permite.</p>
       <div class="ctas">
         <a class="btn btn-white" href="#vaga">Entrar na fila das fundadoras</a>
         <a class="btn btn-glass" href="#como-funciona">Ver como funciona</a>
       </div>
     </div>
-    <div class="toast" id="toast" role="img" aria-label="Exemplo de aviso no celular: possível queda no quarto 12">
+    <div class="toast" id="toast" role="img" aria-label="Exemplo de aviso no celular: possível queda na sala de TV">
       <span class="ic">z</span>
       <div class="top"><b>Zelo · atenção</b><span class="num">03h14</span></div>
-      <p>Possível queda no quarto 12. Confira assim que puder.</p>
+      <p>Possível queda na sala de TV. Confira assim que puder.</p>
     </div>
   </div>
 </header>
@@ -274,7 +272,7 @@ footer{padding:0 0 3rem}
 <main id="conteudo">
   <section class="intro wrap" id="como-funciona">
     <h2>À noite, uma pessoa cuida de 30 residentes.</h2>
-    <p>A campainha só funciona se quem caiu conseguir apertar. A câmera só serve no dia seguinte, e no quarto ela nem pode ficar. O Zelo avisa antes da queda, quando o residente se levanta, e na hora da queda, onde quer que ela aconteça.</p>
+    <p>A campainha só funciona se quem caiu conseguir apertar. A câmera só serve no dia seguinte, e no quarto ela nem pode ficar. O Zelo avisa antes da queda, quando o residente de risco se levanta da cama, e na hora da queda nas áreas comuns.</p>
   </section>
 
   <div class="wrap rows">
@@ -299,8 +297,8 @@ footer{padding:0 0 3rem}
           <div class="bar"><span class="num">3:14</span><span class="island"></span><span>5G</span></div>
           <div class="chat-head"><span class="av">z</span><b>Plantão · Casa Jasmim</b><small>Zelo e 4 plantonistas</small></div>
           <div class="chat">
-            <div class="msg">Boa noite. 28 quartos e 28 banheiros acompanhados. Qualquer coisa, aviso aqui.<time>22:00</time></div>
-            <div class="msg alert"><b>Possível queda</b> no quarto 12. Confira assim que puder.<time>03:14</time></div>
+            <div class="msg">Boa noite. 12 camas e 6 câmeras acompanhadas. Qualquer coisa, aviso aqui.<time>22:00</time></div>
+            <div class="msg alert"><b>Possível queda</b> na sala de TV. Confira assim que puder.<time>03:14</time></div>
             <div class="keys"><span>Recebi</span><span>Alarme falso</span></div>
             <span class="sys">Ana tocou em Recebi · 03:15</span>
           </div>
@@ -319,12 +317,13 @@ footer{padding:0 0 3rem}
           <source src="media/cama.mp4" type="video/mp4">
         </video>
         <span class="tag">Quarto</span>
-        <figcaption>Queda da cama encenada (base GMDCSA24). Na ILPI, o quarto não tem câmera: quem percebe essa queda é o radar.</figcaption>
+        <figcaption>Queda da cama encenada (base GMDCSA24). Na ILPI, o quarto não tem câmera: o sensor de cama avisa quando o residente se levanta, antes da queda.</figcaption>
       </figure>
       <div class="copy">
-        <h3>No quarto e no banheiro, sem câmera.</h3>
-        <p>Um sensor na cama avisa quando o residente de risco se levanta, antes da queda. Um radar no teto ou na parede percebe a queda e a pessoa no chão sem fazer imagem nenhuma, no quarto e no banheiro.</p>
+        <h3>No quarto, sem câmera.</h3>
+        <p>Um sensor na cama avisa quando o residente de risco se levanta de madrugada, antes da queda, a tempo de alguém chegar.</p>
         <p>O residente não precisa usar nada: nada no pulso, nada no pescoço, nenhum botão para apertar.</p>
+        <p class="fine">Para perceber a queda dentro do quarto e do banheiro, sem imagem, estamos pesquisando um radar. Ele só vai ser instalado nas casas depois de homologado na Anatel.</p>
       </div>
     </section>
 
@@ -335,9 +334,9 @@ footer{padding:0 0 3rem}
           <p class="when">Casa Jasmim · noite de terça para quarta</p>
           <ol>
             <li><time class="num">23h40</time><span>Quarto 7, ajoelhou ao lado da cama</span><em class="st false">Alarme falso · Carlos</em></li>
-            <li><time class="num">03h14</time><span>Quarto 12</span><em class="st">Recebi · Ana · 1 min</em></li>
+            <li><time class="num">03h14</time><span>Sala de TV</span><em class="st">Recebi · Ana · 1 min</em></li>
             <li><time class="num">02h48</time><span>Quarto 9, saiu da cama</span><em class="st">Recebi · Carlos · 2 min</em></li>
-            <li><time class="num">04h52</time><span>Radar do quarto 3 fora do ar</span><em class="st warn">Contatos avisados</em></li>
+            <li><time class="num">04h52</time><span>Sensor de cama do quarto 3 fora do ar</span><em class="st warn">Contatos avisados</em></li>
           </ol>
         </div>
       </div>
@@ -414,7 +413,7 @@ footer{padding:0 0 3rem}
       </div>
       <div>
         <p>A lei obriga câmeras 24 horas nas áreas comuns das ILPIs e proíbe câmeras em dormitórios e banheiros. Só que é no quarto que acontecem de dois terços a 85% das quedas em instituições.</p>
-        <p>Por isso o Zelo foi refeito para a lei. No quarto e no banheiro, só sensores que não fazem imagem. A câmera fica onde a lei manda, nas áreas comuns, e cada aviso de sensor guarda o trecho do vídeo daquele momento para a equipe analisar.</p>
+        <p>Por isso o Zelo foi refeito para a lei. No quarto, só o sensor de cama, que não faz imagem. A câmera fica onde a lei manda, nas áreas comuns, e cada aviso guarda o trecho do vídeo daquele momento para a equipe analisar.</p>
         <p class="fine">Acreditamos que dá para proteger a intimidade e a vida ao mesmo tempo. Defendemos que a lei preveja um dispositivo de resposta clínica no quarto: sem imagem nenhuma até a queda, aberto por poucos minutos só para a enfermagem, com registro de quem viu. Enquanto a lei não mudar, o Zelo não põe câmera no quarto.</p>
       </div>
     </div>
@@ -424,18 +423,18 @@ footer{padding:0 0 3rem}
   <section class="proof wrap" id="limites">
     <div class="center-head">
       <h2>Medido, não prometido.</h2>
-      <p>Os números abaixo são da câmera, medidos em 285 vídeos públicos de quedas encenadas e em gravações nossas. O sensor de cama e o radar ainda vão ser medidos. Uma ILPI de verdade é o teste que falta, e é para isso que existe o piloto.</p>
+      <p>Os números abaixo são da câmera, medidos em 285 vídeos públicos de quedas encenadas e em gravações nossas. O sensor de cama ainda vai ser medido. Uma ILPI de verdade é o teste que falta, e é para isso que existe o piloto.</p>
     </div>
     <div class="stats">
       <div class="stat"><b class="num">95,5%</b><span>das quedas dos vídeos viraram aviso na hora: 150 de 157.</span></div>
       <div class="stat"><b class="num">2–3 s</b><span>entre a queda e o aviso no celular do plantão.</span></div>
-      <div class="stat"><b class="num">0</b><span>câmeras no quarto e no banheiro. Lá, só sensores que não fazem imagem.</span></div>
+      <div class="stat"><b class="num">0</b><span>câmeras no quarto e no banheiro. No quarto, só o sensor de cama, que não faz imagem.</span></div>
     </div>
     <div class="limits">
       <h3>E o que o Zelo não faz, dito antes de você perguntar.</h3>
       <div><strong>Não pega 100% das quedas.</strong><p>Nos vídeos, as que a câmera deixou passar começaram com a pessoa já sentada, caindo da cadeira ou da cama.</p></div>
       <div><strong>Ainda gera alarme falso.</strong><p>Cerca de 1 a cada 4 movimentos parecidos com queda vira aviso. A meta é combinada com seus plantonistas antes do piloto.</p></div>
-      <div><strong>O sensor de cama e o radar ainda estão em teste.</strong><p>No piloto, cada um é medido separado, e você vê todos os números, inclusive os ruins.</p></div>
+      <div><strong>Ainda não percebe queda dentro do quarto e do banheiro.</strong><p>Lá, o sensor de cama avisa quando o residente de risco se levanta, e ele ainda está em teste. O radar de queda para esses lugares está em pesquisa e só vai ser instalado depois de homologado na Anatel.</p></div>
       <div><strong>Não é dispositivo médico nem emergência.</strong><p>O aviso de saída da cama ajuda a chegar antes, mas não impede toda queda nem substitui a ronda. Em emergência, ligue 192.</p></div>
     </div>
   </section>
@@ -443,7 +442,7 @@ footer{padding:0 0 3rem}
   <section class="kit wrap">
     <div class="center-head">
       <h2>O que vai para a sua casa.</h2>
-      <p>Quatro peças, instaladas por nós e testadas com um alerta de verdade no celular do plantão antes de irmos embora.</p>
+      <p>Três peças, instaladas por nós e testadas com um alerta de verdade no celular do plantão antes de irmos embora.</p>
     </div>
     <div class="devices">
       <article class="device">
@@ -452,14 +451,6 @@ footer{padding:0 0 3rem}
           <li>Avisa quando o residente de risco sai da cama</li>
           <li>Fica sob o colchão: nada no corpo</li>
           <li>Horário de aviso combinado com a equipe</li>
-        </ul>
-      </article>
-      <article class="device">
-        <h3>Radar de queda <span class="pill">Em teste</span></h3>
-        <ul class="checks">
-          <li>No teto ou na parede do quarto e do banheiro</li>
-          <li>Percebe a queda e a pessoa no chão sem imagem</li>
-          <li>Funciona com a luz apagada</li>
         </ul>
       </article>
       <article class="device">
@@ -480,7 +471,7 @@ footer{padding:0 0 3rem}
       </article>
     </div>
     <div class="pilot-line">
-      <p><strong style="color:var(--ink)">Piloto Fundador: 60 noites, até 5 quartos com banheiro, R$ 590.</strong> O valor é simbólico e volta para você se a meta de alarme falso, escrita com seus plantonistas antes de ligar, não for cumprida.</p>
+      <p><strong style="color:var(--ink)">Piloto Fundador: 60 noites, câmeras das áreas comuns e sensor de cama em até 5 quartos, R$ 590.</strong> O valor é simbólico e volta para você se a meta de alarme falso, escrita com seus plantonistas antes de ligar, não for cumprida.</p>
       <a class="btn btn-dark" href="#vaga">Entrar na fila</a>
     </div>
   </section>
@@ -509,7 +500,7 @@ footer{padding:0 0 3rem}
         <p class="note">Numa casa de 30 leitos, R$ 2.370 por mês.</p>
         <ul class="checks">
           <li>Tudo de Quartos de risco, mais:</li>
-          <li>Quarto e banheiro de todos os residentes</li>
+          <li>Câmeras de todas as áreas comuns</li>
           <li>Painel da casa</li>
           <li>Resumo mensal para as famílias, aprovado por você</li>
           <li>Termo de consentimento pronto</li>
@@ -526,6 +517,7 @@ footer{padding:0 0 3rem}
         </ul>
       </article>
     </div>
+    <p class="after">O radar de queda para quarto e banheiro não faz parte dos planos: ele só entra depois de homologado na Anatel.</p>
     <p class="after"><strong style="color:var(--ink)">Sensor de cama: + R$ 39</strong> por residente que a sua equipe escolher, em qualquer plano.</p>
     <p class="after">Fundadoras pagam <strong style="color:var(--ink)">R$ 69</strong> por residente por mês nos 12 meses seguintes. Para sair antes de 12 meses, você paga só o que falta do equipamento, e nada se a meta de alarme falso não for cumprida.</p>
   </section>
@@ -536,16 +528,16 @@ footer{padding:0 0 3rem}
       <div class="qa">
         <details>
           <summary>O Zelo pode deixar passar uma queda ou dar alarme falso?</summary>
-          <p>Pode. Nos vídeos de teste, a câmera avisou 150 de 157 quedas na hora, e cerca de 1 a cada 4 movimentos parecidos com queda, como ajoelhar ou se jogar na cadeira, vira aviso. O sensor de cama e o radar são medidos no piloto.</p>
+          <p>Pode. Nos vídeos de teste, a câmera avisou 150 de 157 quedas na hora, e cerca de 1 a cada 4 movimentos parecidos com queda, como ajoelhar ou se jogar na cadeira, vira aviso. O sensor de cama é medido no piloto.</p>
           <p>Por isso a meta de alarme falso é combinada com seus plantonistas antes do piloto. E por isso a ronda continua: não ter aviso não quer dizer que está tudo bem.</p>
         </details>
         <details>
           <summary>Tem câmera no quarto ou no banheiro?</summary>
-          <p>Não. A Lei 11.652/2026 de Goiânia proíbe câmera em dormitórios e banheiros de ILPI a partir de 26 de dezembro, e o Zelo segue a lei. No quarto e no banheiro ficam o sensor de cama e o radar, que não fazem imagem. Câmera, só nas áreas comuns, onde a mesma lei passa a exigir.</p>
+          <p>Não. A Lei 11.652/2026 de Goiânia proíbe câmera em dormitórios e banheiros de ILPI a partir de 26 de dezembro, e o Zelo segue a lei. No quarto fica só o sensor de cama, que não faz imagem. Câmera, só nas áreas comuns, onde a mesma lei passa a exigir.</p>
         </details>
         <details>
           <summary>Preciso trocar as câmeras que já tenho?</summary>
-          <p>As das áreas comuns, não: o Zelo usa as que a ILPI já tem ou instala por exigência da lei. As que estão hoje em quartos e banheiros ficam proibidas pela lei a partir de 26 de dezembro, com ou sem Zelo. No lugar delas entram os sensores.</p>
+          <p>As das áreas comuns, não: o Zelo usa as que a ILPI já tem ou instala por exigência da lei. As que estão hoje em quartos e banheiros ficam proibidas pela lei a partir de 26 de dezembro, com ou sem Zelo. No quarto, quem avisa é o sensor de cama.</p>
         </details>
         <details>
           <summary>E a LGPD? O residente precisa concordar?</summary>
@@ -625,7 +617,7 @@ footer{padding:0 0 3rem}
       <li><a href="https://wa.me/5562984225298" target="_blank" rel="noopener">WhatsApp (62) 98422-5298</a></li>
     </ul>
   </div>
-  <p class="legal">© 2026 Zelo. O Zelo não é dispositivo médico nem serviço de emergência, e pode falhar: deixar de perceber uma queda ou avisar de uma que não aconteceu. Em emergência, ligue 192 (SAMU). Os números desta página vêm de vídeos públicos de quedas encenadas e de gravações nossas, não de uma ILPI em operação. O sensor de cama e o radar ainda não foram medidos.</p>
+  <p class="legal">© 2026 Zelo. O Zelo não é dispositivo médico nem serviço de emergência, e pode falhar: deixar de perceber uma queda ou avisar de uma que não aconteceu. Em emergência, ligue 192 (SAMU). Os números desta página vêm de vídeos públicos de quedas encenadas e de gravações nossas, não de uma ILPI em operação. O sensor de cama ainda não foi medido. O radar de queda está em pesquisa e não é instalado em clientes antes da homologação na Anatel.</p>
   <p class="legal">Vídeos de quedas: encenações de voluntários das bases <a href="https://doi.org/10.17632/7w7fccy7ky.4">CAUCAFall</a> (Eraso Guerrero et al., 2022) e <a href="https://doi.org/10.5281/zenodo.12921216">GMDCSA24</a> (Alam et al., 2024), ambas sob licença CC BY 4.0. A marcação em verde e vermelho é a saída real do Zelo sobre esses vídeos.</p>
 </footer>
 
