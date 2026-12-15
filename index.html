@@ -108,17 +108,19 @@ img,video{display:block;max-width:100%}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;width:90%}
 .keys span{text-align:center;font-weight:600;font-size:.72rem;padding:.45rem;border-radius:10px;background:var(--sand-2);color:var(--ink)}
 .keys span:first-child{background:var(--ink);color:#fff}
-/* Esqueleto com a ordem dos toques (exemplo) */
-.bones{background:var(--ink);padding:3.2rem 1.2rem 1.2rem;display:grid;gap:.6rem}
-.bones svg{width:100%;height:auto;display:block}
-.bones .floor{stroke:rgba(255,255,255,.25);stroke-width:2}
-.bones .body{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.bones circle.t1,.bones circle.t2{fill:none;stroke-width:4}
-.bones circle.t1{stroke:#FFD23F}.bones circle.t2{stroke:#FF9A6B}
-.bones text{font:600 19px var(--body)}
-.bones text.t1{fill:#FFD23F}.bones text.t2{fill:#FF9A6B}
-.media .bones ~ figcaption{position:static;background:var(--ink);padding:0 1.2rem 1.1rem;text-shadow:none}
-.bones .msg{max-width:none;color:var(--ink);font-size:.92rem;line-height:1.45}
+/* Corpo simulado com a ordem dos toques (exemplo) */
+.media.body-sim{padding-top:2.4rem}
+.media.body-sim img{height:auto;aspect-ratio:1100/1430;display:block}
+.media.body-sim figcaption{position:static;padding:.9rem 1.2rem 1.1rem;color:var(--muted);text-shadow:none}
+.alerta{background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line),0 18px 36px -24px rgba(0,0,0,.35);overflow:hidden}
+.alerta .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.8rem 1.1rem;border-bottom:1px solid var(--line);font-size:.92rem}
+.alerta .top b{font-weight:600;display:flex;align-items:center;gap:.5rem}
+.alerta .top b::before{content:"";width:10px;height:10px;border-radius:50%;background:#E5383B}
+.alerta .top span{font-size:.72rem;font-weight:600;padding:.18rem .6rem;border-radius:999px;background:var(--sand-2);color:var(--muted)}
+.alerta p{color:var(--ink);padding:.9rem 1.1rem .7rem;line-height:1.5}
+.alerta .chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1.1rem 1.1rem;font-size:.85rem}
+.alerta .chips span{padding:.3rem .7rem;border-radius:8px}
+.alerta .q{background:#FBDDDD;color:#A3262A}.alerta .c{background:#FCE9CB;color:#8A5208}
 .sys{justify-self:center;font-size:.68rem;color:var(--ok);font-weight:600;background:#E6F2EC;padding:.28rem .7rem;border-radius:999px}
 
 /* Registro */
@@ -325,32 +327,20 @@ footer{padding:0 0 3rem}
     </section>
 
     <section class="row">
-      <figure class="media" style="margin:0">
-        <div class="bones">
-          <svg viewBox="0 96 480 196" role="img" aria-label="Exemplo ilustrativo: esqueleto de uma pessoa caída, com o quadril marcado como primeiro toque, 90%, e a cabeça como segundo, 80%">
-            <line class="floor" x1="24" y1="246" x2="456" y2="246"/>
-            <g class="body">
-              <path d="M128 206 L166 200 L262 226"/>
-              <path d="M166 200 L196 150 L238 128"/>
-              <path d="M166 200 L150 238 L196 242"/>
-              <path d="M262 226 L330 176 L386 222"/>
-              <path d="M262 226 L342 236 L418 238"/>
-              <circle cx="108" cy="222" r="20"/>
-            </g>
-            <circle class="t1" cx="262" cy="226" r="20"/>
-            <circle class="t2" cx="108" cy="222" r="31"/>
-            <text class="t1" x="242" y="278">1º quadril · 90%</text>
-            <text class="t2" x="108" y="278" text-anchor="middle">2º cabeça · 80%</text>
-          </svg>
-          <p class="msg alert"><b>Queda grave</b> na sala de TV. 90% de certeza que bateu o quadril primeiro e 80% que bateu a cabeça depois.</p>
-        </div>
+      <figure class="media body-sim" style="margin:0">
+        <img src="media/corpo.jpg" width="1100" height="1430" loading="lazy" alt="Corpo simulado de uma idosa com o esqueleto visível: o quadril marcado em vermelho como primeiro impacto, 90%, e a cabeça em amarelo como segundo impacto, 80%">
         <span class="tag">Exemplo ilustrativo</span>
-        <figcaption>Os números deste exemplo não são uma medição. A porcentagem de certeza está em desenvolvimento.</figcaption>
+        <figcaption>Corpo simulado, para mostrar a ideia: não é uma pessoa real nem a tela atual do Zelo. Os números são de exemplo, não uma medição.</figcaption>
       </figure>
       <div class="copy">
         <h3>Mostra onde bateu primeiro.</h3>
         <p>Nas áreas comuns, o aviso vem com o esqueleto da queda, sem a imagem da pessoa. Ele marca a parte do corpo que tocou o chão primeiro e a que veio depois, para a equipe saber por onde começar a avaliar.</p>
-        <p class="fine">Hoje o Zelo estima a ordem dos toques. A certeza de cada um, em porcentagem, vai ser medida nos testes. É uma triagem, não um diagnóstico: a equipe sempre confere pessoalmente.</p>
+        <div class="alerta">
+          <div class="top"><b>Alerta de queda · zelo</b><span>Exemplo</span></div>
+          <p>Queda grave na sala de TV. 90% de certeza que bateu o quadril primeiro e 80% que bateu a cabeça depois.</p>
+          <div class="chips"><span class="q">1º quadril <b>90%</b></span><span class="c">2º cabeça <b>80%</b></span></div>
+        </div>
+        <p class="fine">Hoje o aviso leva um esqueleto em linhas, com a ordem estimada dos toques. A certeza em porcentagem está em desenvolvimento e vai ser medida nos testes. É uma triagem, não um diagnóstico: a equipe sempre confere pessoalmente.</p>
       </div>
     </section>
 
