@@ -247,6 +247,102 @@ footer{padding:0 0 3rem}
 .foot ul a:hover{color:var(--ink)}
 .legal{font-size:.8rem;color:var(--muted);margin-top:1.6rem;max-width:66em;line-height:1.55}
 .legal + .legal{margin-top:.6rem}
+/* Corpo simulado: no computador as etiquetas já estão na imagem; no celular viram texto, para dar para ler */
+.corpo{position:relative}
+.marca{display:none}
+
+/* Telas menores: sem isto as fileiras encostam na borda */
+@media (max-width:1160px){.rows{padding-inline:max(20px,env(safe-area-inset-left,0px))}}
+
+/* Celular e tablet em pé (uma coluna) */
+@media (max-width:820px){
+  .copy{max-width:none;gap:.9rem}
+  .media video{height:auto}
+  .media figcaption,.media.body-sim figcaption{position:static;padding:.8rem 1.1rem 1rem;font-size:.82rem;line-height:1.5;color:var(--muted);text-shadow:none}
+  .media.phone-bg{aspect-ratio:auto;padding:1.6rem 1rem 0}
+  .phone{width:min(320px,100%);height:auto;padding-bottom:1rem}
+  .chat{font-size:.88rem;gap:.55rem;padding:.8rem .35rem}
+  .chat-head{font-size:.86rem}.chat-head small{font-size:.75rem}
+  .msg time{font-size:.7rem}
+  .keys span{font-size:.82rem;padding:.6rem .4rem}
+  .sys{font-size:.76rem}
+  .media.log-bg{aspect-ratio:auto;padding:1.1rem}
+  .log{font-size:.92rem}
+  .log .st{font-size:.78rem}
+  .media.body-sim{padding-top:2.8rem}
+  .marca{position:absolute;display:grid;font-size:.72rem;line-height:1.3;color:var(--muted);background:#fff;padding:.35rem .6rem;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line),0 6px 14px -8px rgba(0,0,0,.3);white-space:nowrap}
+  .marca b{font-size:.82rem;font-weight:600;color:var(--ink)}
+  .marca.m2{left:65.8%;top:12.4%;transform:translateY(-50%);border-left:3px solid #F2A43C}
+  .marca.m1{right:66.8%;top:64.4%;transform:translateY(-50%);border-right:3px solid #E5383B}
+}
+
+@media (max-width:640px){
+  h1,h2,h3{letter-spacing:-.008em;word-spacing:.05em;line-height:1.16;font-variation-settings:"SOFT" 30,"opsz" 60}
+  .nav{background:rgba(23,25,26,.55)}
+  .nav.solid{background:rgba(255,255,255,.96)}
+
+  /* Abertura: o vídeo em cima, inteiro o bastante para ver a queda; o texto embaixo; o aviso chega como notificação */
+  .hero{display:block;min-height:0;padding:min(48svh,410px) 0 2.6rem;background:#141516}
+  .hero video{inset:0 0 auto 0;height:min(48svh,410px);object-position:26% 50%}
+  .hero .shade{inset:0 0 auto 0;height:calc(min(48svh,410px) + 2px);background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 35%,rgba(20,21,22,0) 68%,#141516 98%)}
+  .hero .wrap{position:static;display:block}
+  .hero .wrap>div:first-child{position:relative;padding-top:1.1rem}
+  .hero h1{font-size:clamp(2.1rem,10vw,2.7rem);line-height:1.1}
+  .hero .sub{font-size:1.02rem;line-height:1.6;margin-top:.9rem}
+  .hero .ctas{display:grid;gap:.7rem}
+  .hero .ctas .btn{width:100%;min-height:52px}
+  .hero .cam{top:calc(min(48svh,410px) - 1.6rem);font-size:.72rem}
+  .toast{position:absolute;left:14px;right:14px;top:calc(max(14px,env(safe-area-inset-top,0px)) + 60px);width:auto;transform:translateY(-12px);padding:.75rem .9rem}
+
+  /* Texto longo alinhado à esquerda: centralizado cansa numa coluna estreita */
+  .intro{padding-block:3.8rem 1.6rem;text-align:left}
+  .intro h2,.center-head h2{font-size:clamp(1.85rem,8.2vw,2.2rem);margin-inline:0}
+  .intro p{margin:.9rem 0 0;font-size:1.04rem}
+  .center-head{text-align:left;justify-items:start;gap:.8rem;margin-bottom:1.7rem}
+  .news .note,.battle .note,.after{text-align:left}
+  .battle .note{overflow-wrap:anywhere}
+  .pilot-line{text-align:left;justify-items:stretch;margin-top:1.8rem}
+
+  .rows{gap:3.6rem;padding-block:1.6rem 4.2rem}
+  .row{gap:1.4rem}
+  .copy h3{font-size:1.68rem}
+  .copy p{font-size:1.02rem}
+  .copy .fine{font-size:.95rem;line-height:1.58}
+  .media{border-radius:20px}
+  .alerta p{font-size:1.04rem}
+  .alerta .chips{font-size:.9rem}
+
+  .news,.faq{padding:4rem 0}
+  .clips{gap:1.8rem}
+  .battle{padding-block:4rem 2rem}
+  .front{padding:1.5rem 1.3rem}
+  .law{padding:1.8rem 1.35rem;gap:1.1rem}
+  .proof{padding-block:4rem}
+  .stats{gap:.7rem}
+  .stat{grid-template-columns:6.4rem 1fr;align-items:center;gap:1rem;padding:1.2rem 1.15rem}
+  .stat b{font-size:2.15rem;letter-spacing:-.015em;white-space:nowrap}
+  .limits{margin-top:2.6rem}
+  .limits h3{font-size:1.45rem;margin-bottom:.8rem}
+  .kit{padding-block:0 2rem}
+  .device,.tier{padding:1.35rem 1.25rem}
+  .checks{font-size:.98rem;gap:.6rem}
+  .pricing{padding-block:3rem 4rem}
+  summary{padding:1.1rem 0;gap:1rem;line-height:1.4}
+  details p{padding:0 .4rem 1.3rem 0}
+  .closing{padding-block:0 3.5rem}
+  .closing .card{padding:2rem 1.1rem 1.1rem;gap:1.6rem;border-radius:24px}
+  .closing h2{font-size:1.95rem}
+  form{padding:1.2rem 1rem}
+  .tier .price{letter-spacing:-.01em;word-spacing:.08em}
+  .foot{align-items:flex-start;flex-direction:column}
+  .foot ul{gap:.2rem 1.4rem}
+  .foot ul a{display:inline-block;padding:.45rem 0}
+}
+@media (max-width:380px){
+  .marca{padding:.25rem .4rem;font-size:.66rem}
+  .marca b{font-size:.74rem}
+  .media .tag{font-size:.7rem}
+}
 </style>
 </head>
 <body>
@@ -328,7 +424,14 @@ footer{padding:0 0 3rem}
 
     <section class="row">
       <figure class="media body-sim" style="margin:0">
-        <img src="media/corpo.jpg" width="1100" height="1430" loading="lazy" alt="Corpo simulado de uma idosa com o esqueleto visível: o quadril marcado em vermelho como primeiro impacto, 90%, e a cabeça em amarelo como segundo impacto, 80%">
+        <div class="corpo">
+          <picture>
+            <source media="(max-width:820px)" srcset="media/corpo_celular.jpg">
+            <img src="media/corpo.jpg" width="1100" height="1430" loading="lazy" alt="Corpo simulado de uma idosa com o esqueleto visível: o quadril marcado em vermelho como primeiro impacto, 90%, e a cabeça em amarelo como segundo impacto, 80%">
+          </picture>
+          <span class="marca m2" aria-hidden="true">2º impacto<b>Cabeça 80%</b></span>
+          <span class="marca m1" aria-hidden="true">1º impacto<b>Quadril 90%</b></span>
+        </div>
         <span class="tag">Exemplo ilustrativo</span>
         <figcaption>Corpo simulado, para mostrar a ideia: não é uma pessoa real nem a tela atual do Zelo. Os números são de exemplo, não uma medição.</figcaption>
       </figure>
@@ -367,8 +470,8 @@ footer{padding:0 0 3rem}
           <p class="when">Casa Jasmim · noite de terça para quarta</p>
           <ol>
             <li><time class="num">23h40</time><span>Quarto 7, ajoelhou ao lado da cama</span><em class="st false">Alarme falso · Carlos</em></li>
-            <li><time class="num">03h14</time><span>Sala de TV</span><em class="st">Recebi · Ana · 1 min</em></li>
             <li><time class="num">02h48</time><span>Quarto 9, saiu da cama</span><em class="st">Recebi · Carlos · 2 min</em></li>
+            <li><time class="num">03h14</time><span>Sala de TV</span><em class="st">Recebi · Ana · 1 min</em></li>
             <li><time class="num">04h52</time><span>Sensor de cama do quarto 3 fora do ar</span><em class="st warn">Contatos avisados</em></li>
           </ol>
         </div>
