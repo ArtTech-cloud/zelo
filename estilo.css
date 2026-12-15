@@ -101,6 +101,7 @@ img,video,svg{display:block;max-width:100%}
 
 /* 3. Por que */
 .ico{width:40px;height:40px;border-radius:12px;background:var(--sand);display:grid;place-items:center;margin-bottom:.4rem}
+.sec:not(.areia) .ico{background:#fff}
 .ico svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
 /* 4. Piloto e planos */
@@ -154,20 +155,11 @@ form .btn{width:100%}
 .abre h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:350;max-width:11em}
 .abre p{font-size:1.1rem;color:rgba(255,255,255,.86);margin-top:1rem;max-width:32em}
 .abre img{width:min(400px,100%);height:auto;justify-self:end}
-.linha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
-.linha li{position:relative;padding-top:1.6rem;display:grid;gap:.4rem;align-content:start}
-.linha li::before{content:"";position:absolute;left:0;right:calc(var(--gap)*-1);top:5px;height:2px;background:var(--line)}
-.linha li:last-child::before{right:0}
-.linha li::after{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--ink)}
-.linha li.vem::after{background:var(--bg);box-shadow:inset 0 0 0 2px var(--ink)}
-.linha time{font-size:.88rem;font-weight:600;color:var(--muted)}
-.linha h3{font-family:var(--body);font-size:1.1rem;font-weight:600;letter-spacing:0;line-height:1.3}
-.linha p{font-size:.98rem;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.piloto.duas{grid-template-columns:1fr auto;margin-top:var(--gap)}
+.piloto.duas{grid-template-columns:1fr auto}
 .piloto.duas h2{font-size:1.6rem}
 .piloto.duas p{margin-top:.5rem;max-width:40em}
-footer.solto{padding-top:2rem}
+#quem-faz{padding-bottom:2rem}
 
 #vaga{padding-bottom:2rem}
 footer{padding-bottom:2rem;font-size:.84rem;color:var(--muted);display:grid;gap:.25rem}
@@ -182,12 +174,6 @@ footer{padding-bottom:2rem;font-size:.84rem;color:var(--muted);display:grid;gap:
   .abre{padding-top:6rem}
   .abre .wrap,.grid2,.piloto.duas{grid-template-columns:1fr}
   .abre img{order:-1;justify-self:start;width:min(240px,70%)}
-  .linha{grid-template-columns:1fr;gap:0}
-  .linha li{padding:0 0 1.5rem 1.75rem}
-  .linha li:last-child{padding-bottom:0}
-  .linha li::before{left:5px;right:auto;top:6px;bottom:-6px;width:2px;height:auto}
-  .linha li:last-child::before{display:none}
-  .linha li::after{top:6px}
 }
 @media (max-width:760px){.nav .side{display:none}}
 @media (max-width:640px){
